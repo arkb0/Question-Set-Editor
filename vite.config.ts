@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/Question-Set-Editor/",
+  
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
