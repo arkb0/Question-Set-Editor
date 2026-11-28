@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Agrarian palette
+   dark blue #403F84 · sky blue #2F9FD9 · golden yellow #F8D727 · dark green #005C45 */
+:root {
+  color-scheme: light;
+  --bg: #f4f3ec;
+  --surface: #ffffff;
+  --surface-2: #ecebe2;
+  --border: #dbd9cc;
+  --border-strong: #b9b6a4;
+  --fg: #1c2230;
+  --muted: #5c6470;
+  --primary: #403f84;
+  --on-primary: #ffffff;
+  --primary-soft: #e4e6f1;
+  --accent: #2f9fd9;
+  --gold: #f8d727;
+  --gold-soft: #fbf1b3;
+  --ok: #005c45;
+  --ok-soft: #e0efe8;
+  --danger: #a3262c;
+  --danger-soft: #f8e3e1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1613;
+  --surface: #151f1b;
+  --surface-2: #1d2924;
+  --border: #2a3832;
+  --border-strong: #3f5148;
+  --fg: #e3ebe6;
+  --muted: #97a8a0;
+  --primary: #2f9fd9;
+  --on-primary: #06151d;
+  --primary-soft: #153140;
+  --accent: #5dbbea;
+  --gold: #f8d727;
+  --gold-soft: #3b3512;
+  --ok: #46bf95;
+  --ok-soft: #12372b;
+  --danger: #f08b85;
+  --danger-soft: #3d1f1e;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm text-fg placeholder:text-muted/80;
+  }
+  .field:hover {
+    border-color: var(--muted);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .btn {
+    @apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 text-sm font-medium text-fg whitespace-nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary);
+    filter: brightness(1.12);
+  }
+  .btn-danger {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-soft);
+  }
+  .btn-danger-solid {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: var(--surface);
+  }
+  .btn-danger-solid:hover:not(:disabled) {
+    background: var(--danger);
+    filter: brightness(1.1);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  .icon-btn {
+    @apply inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-transparent text-muted;
+  }
+  .icon-btn:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+  .icon-btn:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+}
+
+/* Rich text editor surface */
+.rte {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rte:focus {
+  outline: none;
+}
+
+/* Long lists: skip rendering off-screen rows */
+.list-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
+}
+
+dialog::backdrop {
+  background: rgb(8 14 12 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
